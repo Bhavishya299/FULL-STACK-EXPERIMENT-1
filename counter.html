@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <title>Live Character Counter</title>
@@ -13,20 +14,20 @@
             align-items: center;
             height: 100vh;
         }
-
+        
         .container {
             background: #ffffff;
             padding: 20px;
             width: 350px;
             border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         }
-
+        
         h2 {
             text-align: center;
             margin-bottom: 15px;
         }
-
+        
         textarea {
             width: 100%;
             height: 120px;
@@ -38,22 +39,22 @@
             outline: none;
             box-sizing: border-box;
         }
-
+        
         textarea:focus {
             border-color: #4CAF50;
         }
-
+        
         .counter {
             margin-top: 8px;
             text-align: right;
             font-size: 13px;
             color: #333;
         }
-
+        
         .counter.warning {
             color: orange;
         }
-
+        
         .counter.limit {
             color: red;
         }
@@ -62,34 +63,35 @@
 
 <body>
 
-<div class="container">
-    <h2>Character Counter</h2>
+    <div class="container">
+        <h2>Character Counter</h2>
 
-    <textarea id="textInput" maxlength="150" placeholder="Start typing..."></textarea>
+        <textarea id="textInput" maxlength="150" placeholder="Start typing..."></textarea>
 
-    <div id="charCount" class="counter">
-        0 / 150 characters
+        <div id="charCount" class="counter">
+            0 / 150 characters
+        </div>
     </div>
-</div>
 
-<script>
-    const textInput = document.getElementById("textInput");
-    const charCount = document.getElementById("charCount");
-    const maxLength = 150;
+    <script>
+        const textInput = document.getElementById("textInput");
+        const charCount = document.getElementById("charCount");
+        const maxLength = 150;
 
-    textInput.addEventListener("input", () => {
-        let currentLength = textInput.value.length;
-        charCount.textContent = currentLength + " / " + maxLength + " characters";
+        textInput.addEventListener("input", () => {
+            let currentLength = textInput.value.length;
+            charCount.textContent = currentLength + " / " + maxLength + " characters";
 
-        if (currentLength > 120 && currentLength < maxLength) {
-            charCount.className = "counter warning";
-        } else if (currentLength === maxLength) {
-            charCount.className = "counter limit";
-        } else {
-            charCount.className = "counter";
-        }
-    });
-</script>
+            if (currentLength > 120 && currentLength < maxLength) {
+                charCount.className = "counter warning";
+            } else if (currentLength === maxLength) {
+                charCount.className = "counter limit";
+            } else {
+                charCount.className = "counter";
+            }
+        });
+    </script>
 
 </body>
+
 </html>
